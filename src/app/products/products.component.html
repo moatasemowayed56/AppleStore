@@ -1,0 +1,28 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+  <h2 class="h5 fw-bold mb-0">{{ selectedCategory === 'All' ? 'All products' : selectedCategory }}</h2>
+  <span class="small text-secondary" aria-live="polite">
+    {{ filteredProducts.length }} {{ filteredProducts.length === 1 ? 'product' : 'products' }}
+  </span>
+</div>
+
+<div class="alert alert-secondary" *ngIf="filteredProducts.length === 0">
+  No products in this category.
+</div>
+
+<div class="row g-4">
+  <div class="col-12 col-sm-6 col-xl-4" *ngFor="let product of filteredProducts">
+    <article class="bg-white border rounded-4 shadow-sm p-3 h-100 d-flex flex-column">
+      <div class="ratio ratio-4x3 mb-3">
+        <img [src]="product.image" [alt]="product.name"
+          (error)="imageError($event, product.id)" class="object-fit-contain rounded-3">
+      </div>
+      <p class="text-secondary small mb-1">{{ product.category }}</p>
+      <h3 class="h5 fw-bold">{{ product.name }}</h3>
+      <p class="text-secondary small">{{ product.description }}</p>
+      <p class="fw-bold fs-5 mt-auto mb-3">₪{{ product.price | number:'1.0-2' }}</p>
+      <a [routerLink]="['/productDetails', product.id]" class="btn btn-primary rounded-pill w-100">
+        View details
+      </a>
+    </article>
+  </div>
+</div>

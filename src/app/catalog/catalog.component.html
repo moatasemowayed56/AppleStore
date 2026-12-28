@@ -1,0 +1,16 @@
+<div class="container py-4">
+  <h1 class="fw-bold mb-4">Catalog</h1>
+
+  <div class="row g-4 align-items-start">
+    <aside class="col-12 col-md-3">
+      <app-categories
+        [selectedCategory]="selectedCategory"
+        (categorySelected)="selectCategory($event)">
+      </app-categories>
+    </aside>
+
+    <section class="col-12 col-md-9">
+      <app-products [selectedCategory]="selectedCategory"></app-products>
+    </section>
+  </div>
+</div>

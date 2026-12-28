@@ -1,0 +1,13 @@
+<h2 class="h5 fw-bold mb-3">Categories</h2>
+
+<div class="list-group">
+  <button
+    *ngFor="let category of categories"
+    type="button"
+    class="list-group-item list-group-item-action"
+    [class.active]="selectedCategory === category"
+    [attr.aria-pressed]="selectedCategory === category"
+    (click)="selectCategory(category)">
+    {{ category === 'All' ? 'All products' : category }}
+  </button>
+</div>
